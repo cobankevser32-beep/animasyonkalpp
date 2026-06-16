@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benim Animasyon Kalbim</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Ekran boyutunu ayarla
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Python'daki hearta ve heartb fonksiyonlarının aynısı
+        function hearta(k) {
+            return 15 * Math.pow(Math.sin(k), 3);
+        }
+
+        function heartb(k) {
+            return 12 * Math.cos(k) - 5 * Math.cos(2 * k) - 2 * Math.cos(3 * k) - Math.cos(4 * k);
+        }
+
+        ctx.translate(canvas.width / 2, canvas.height / 2); // Çizimi merkeze al
+        ctx.strokeStyle = "red";
+        ctx.lineWidth = 1;
+
+        let i = 0;
+
+        function draw() {
+            if (i < 6000) {
+                // Çizim döngüsü (Python'daki for i in range(6000) kısmı)
+                ctx.beginPath();
+                ctx.moveTo(0, 0); // Başlangıç noktasına git (goto(0,0))
+                
+                // Matematiksel hesabı yap ve çiz (- ile çarptık çünkü web'de Y ekseni ters işler)
+                let x = hearta(i) * 20;
+                let y = -heartb(i) * 20; 
+                
+                ctx.lineTo(x, y); // goto(x, y)
+                ctx.stroke();
+                
+                i += 0.1; // Çizim hızı
+                requestAnimationFrame(draw); // Animasyonu akıcı yap
+            }
+        }
+
+        draw();
+    </script>
+</body>
+</html>
